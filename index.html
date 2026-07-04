@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -175,6 +175,28 @@
   .dev-reply span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em;}
   .dev-reply p{margin-top:6px;font-size:13px;}
   @media(max-width:900px){.review-grid{grid-template-columns:1fr;}}
+  .review-quote{margin-top:36px;background:linear-gradient(160deg,var(--bg-panel-hi),var(--bg-panel));border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:16px;padding:30px 34px;}
+  .review-quote p{font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--text-primary);margin-bottom:10px;}
+  .review-quote span{color:var(--text-muted);font-size:13px;font-family:'JetBrains Mono',monospace;}
+
+  /* ABOUT */
+  .about-layout{display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:start;}
+  @media(max-width:900px){.about-layout{grid-template-columns:1fr;}}
+  .about-copy p{color:var(--text-muted);font-size:15.5px;margin-bottom:16px;}
+  .about-copy p:last-child{margin-bottom:0;}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .stat-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;padding:22px 20px;}
+  .stat-num{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--cyan);margin-bottom:6px;}
+  .stat-label{color:var(--text-muted);font-size:13px;}
+
+  /* FAQ */
+  .faq-list{display:flex;flex-direction:column;gap:12px;max-width:760px;}
+  .faq-item{background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;padding:6px 22px;}
+  .faq-item summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:15.5px;font-family:'Space Grotesk',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:'+';font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--cyan);flex:0 0 auto;transition:transform .2s ease;}
+  .faq-item[open] summary::after{content:'\2212';}
+  .faq-item p{color:var(--text-muted);font-size:14.5px;padding:0 0 18px;margin:0;}
 
   /* TRANSPARENCY */
   .transparency{background:var(--bg-panel);border:1px solid var(--line);border-radius:18px;padding:36px;display:flex;gap:22px;align-items:flex-start;}
@@ -213,10 +235,12 @@
       Internet Data App
     </div>
     <div class="navlinks">
+      <a href="#about">About</a>
       <a href="#earn">Ways to earn</a>
       <a href="#how">How it works</a>
       <a href="#screens">Screens</a>
       <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
       <a href="#honesty">Good to know</a>
     </div>
     <a class="navcta" href="https://play.google.com/store/apps/details?id=com.cristalllc.freedata&hl=en" target="_blank" rel="noopener">Get the app</a>
@@ -234,7 +258,7 @@
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">● Live on Google Play — 500K+ installs</div>
+        <div class="eyebrow">⚡ Live on Google Play — 500K+ installs</div>
         <h1>Spin, check in, watch a video — <span>watch your points grow.</span></h1>
         <p class="sub">A gamified rewards app packed with quick daily mini-games. Play for a minute, collect points, redeem a prize — no complicated menus, no waiting rooms.</p>
         <div class="cta-row">
@@ -252,7 +276,7 @@
       <div class="phone-stage">
         <div class="float-chip chip1">+15 <b>pts</b> · check-in</div>
         <div class="float-chip chip2">+40 <b>pts</b> · quiz</div>
-        <div class="float-chip chip3">🎉 scratch win</div>
+        <div class="float-chip chip3">🎯 scratch win</div>
         <div class="phone">
           <div class="phone-screen">
             <img class="applogo" src="https://play-lh.googleusercontent.com/rdchA-KavyZJwfAaXaDirYo0pTUPsLQk64DZccNQWrqn0kYhNI7ebNSu95itAVgqOuTX2mVht5IPXulO5xvrwQ=s160" alt="App icon">
@@ -277,6 +301,41 @@
       </div>
     </div>
   </section>
+
+  <section id="about" class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">About the app</div>
+      <h2>A quick, gamified rewards break</h2>
+      <p>Everything you need to know about what Internet Data App actually is and how it fits into your day.</p>
+    </div>
+    <div class="about-layout">
+      <div class="about-copy">
+        <p>Internet Data App is a free, gamified rewards and entertainment app on Google Play. Instead of one big game, it's a small collection of quick mini-games — a spin wheel, a daily check-in, a rewarded video, a math quiz, a scratch card, and a rotating lucky draw — that each take under a minute and hand out points when you finish them.</p>
+        <p>The idea is simple: open the app, clear a few tasks, watch your points bar climb, and once you cross the 1,000-point mark a redeem popup shows up right on your device so you can submit a request. It's built for short, casual sessions rather than long play — spin during a coffee break, check in before bed, and let the streak do the rest.</p>
+        <p>It's rated 4+ on Google Play, is free to install, and runs on ads rather than a subscription. Per its Play Store data safety disclosure it doesn't share user data with third parties, and it works on any carrier since there's no SIM lock-in involved.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">500K+</div>
+          <div class="stat-label">Downloads on Google Play</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4.1★</div>
+          <div class="stat-label">Average rating, 2.35K ratings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Mini-games to earn points</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">&lt;60s</div>
+          <div class="stat-label">Typical time per task</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div wrap">
 
   <section id="earn" class="wrap">
     <div class="sec-head-row" style="margin-bottom:52px;">
@@ -390,12 +449,12 @@
       <p>Beyond the games, here's what's under the hood.</p>
     </div>
     <div class="feat-grid">
-      <div class="feat"><div class="ico">↻</div><h3>Daily reset</h3><p>Every task and points pool refreshes on a 24-hour clock.</p></div>
-      <div class="feat"><div class="ico">◈</div><h3>Simple redemption flow</h3><p>Track your balance and request a redemption in a couple of taps.</p></div>
-      <div class="feat"><div class="ico">▤</div><h3>Clean, minimal UI</h3><p>Recently redesigned for a clearer layout and fewer accidental taps.</p></div>
+      <div class="feat"><div class="ico">⏱</div><h3>Daily reset</h3><p>Every task and points pool refreshes on a 24-hour clock.</p></div>
+      <div class="feat"><div class="ico">✓</div><h3>Simple redemption flow</h3><p>Track your balance and request a redemption in a couple of taps.</p></div>
+      <div class="feat"><div class="ico">✨</div><h3>Clean, minimal UI</h3><p>Recently redesigned for a clearer layout and fewer accidental taps.</p></div>
       <div class="feat"><div class="ico">🔒</div><h3>No data shared with third parties</h3><p>Per its Play Store data safety disclosure, the app collects no user data.</p></div>
-      <div class="feat"><div class="ico">✆</div><h3>Works on any carrier</h3><p>No SIM or carrier lock-in — sign in and start completing tasks right away.</p></div>
-      <div class="feat"><div class="ico">☰</div><h3>Lightweight install</h3><p>Small footprint, minimal permissions, quick to set up.</p></div>
+      <div class="feat"><div class="ico">📶</div><h3>Works on any carrier</h3><p>No SIM or carrier lock-in — sign in and start completing tasks right away.</p></div>
+      <div class="feat"><div class="ico">⬇</div><h3>Lightweight install</h3><p>Small footprint, minimal permissions, quick to set up.</p></div>
     </div>
   </section>
 
@@ -444,6 +503,54 @@
 
       <div class="review-card">
         <div class="review-top">
+          <div class="avatar">AR</div>
+          <div>
+            <div class="review-name">Ahmed Raza</div>
+            <div class="review-date">May 2026</div>
+          </div>
+        </div>
+        <div class="review-stars pos">★★★★★</div>
+        <p>Simple and addictive — the daily spin and scratch card take seconds, and I've already redeemed twice without any issues.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">DO</div>
+          <div>
+            <div class="review-name">Daniel Okafor</div>
+            <div class="review-date">April 2026</div>
+          </div>
+        </div>
+        <div class="review-stars pos">★★★★★</div>
+        <p>Got my first payout right on schedule after hitting 1,000 points. The math quiz is a nice touch — makes the grind feel a lot less repetitive.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">KM</div>
+          <div>
+            <div class="review-name">Kelvin Mwangi</div>
+            <div class="review-date">May 2026</div>
+          </div>
+        </div>
+        <div class="review-stars pos">★★★★☆</div>
+        <p>Solid time-killer with a genuinely clean interface. The ads between tasks are light, and the points add up faster than I expected.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">HL</div>
+          <div>
+            <div class="review-name">Hina Latif</div>
+            <div class="review-date">March 2026</div>
+          </div>
+        </div>
+        <div class="review-stars pos">★★★★☆</div>
+        <p>Good little habit-builder. The check-in streaks keep me coming back every day, and the lucky draw is a fun surprise when it shows up.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
           <div class="avatar">FN</div>
           <div>
             <div class="review-name">Florence Ngengi</div>
@@ -469,6 +576,45 @@
           <p>IT Khazana apologized for the experience and asked the reviewer to email support directly so the team could look into the specific account.</p>
         </div>
       </div>
+    </div>
+
+    <div class="review-quote">
+      <p>"Three payouts in and it's clear the rewards are genuinely being sent out."</p>
+      <span>— Smith, ★★★★★ Google Play review, June 2026</span>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Questions</div>
+      <h2>Frequently asked questions</h2>
+      <p>The things most people ask before installing.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Is Internet Data App actually free?</summary>
+        <p>Yes. It's free to install and free to play — it's supported by ads rather than a subscription or in-app purchase requirement.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I redeem my points?</summary>
+        <p>Play the daily tasks to build your points balance. Once you cross 1,000 points, a redeem popup appears on your device — confirm your details in the popup and submit the request.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How long does a redemption request take?</summary>
+        <p>Processing times vary by user, as reflected in the reviews section above — some report quick payouts, others report longer waits. If a request seems stuck, the fastest path is emailing support directly.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does the app collect or share my personal data?</summary>
+        <p>Per its Play Store data safety disclosure, the app does not share user data with third parties.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need a specific carrier or SIM to use it?</summary>
+        <p>No. There's no carrier lock-in — sign in and start completing tasks right away, regardless of your network provider.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What if a task doesn't credit my points?</summary>
+        <p>This can happen occasionally, as noted in a few reviews. Contact support with your account details so the team can look into the specific case.</p>
+      </details>
     </div>
   </section>
 
