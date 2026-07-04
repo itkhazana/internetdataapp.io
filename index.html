@@ -1,0 +1,513 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Data App — Spin, Check In, Watch & Earn Points</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#080c18;
+    --bg-panel:#111a2e;
+    --bg-panel-alt:#16213a;
+    --bg-panel-hi:#1b2844;
+    --line:#243154;
+    --line-soft:#1a2540;
+    --cyan:#37e6ff;
+    --amber:#ffb74d;
+    --pink:#ff6fa5;
+    --text-primary:#edf1f7;
+    --text-muted:#8b96ac;
+    --good:#5be8a4;
+    --warn:#ff8a65;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-void);
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  ::selection{background:rgba(55,230,255,0.25);}
+
+  /* backdrop layers */
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(55,230,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(55,230,255,0.035) 1px, transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(ellipse 85% 55% at 50% 0%, black 15%, transparent 78%);
+  }
+  .glow-a{position:fixed;top:-220px;left:-160px;width:560px;height:560px;background:radial-gradient(circle,rgba(55,230,255,0.14),transparent 70%);z-index:0;pointer-events:none;}
+  .glow-b{position:fixed;top:280px;right:-220px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,183,77,0.10),transparent 70%);z-index:0;pointer-events:none;}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(8,12,24,0.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;max-width:1160px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16.5px;}
+  .brand img{width:32px;height:32px;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,0.08);}
+  .navlinks{display:flex;gap:30px;font-size:14px;color:var(--text-muted);}
+  .navlinks a:hover{color:var(--text-primary);}
+  .navcta{background:var(--cyan);color:#04141a;padding:10px 18px;border-radius:8px;font-weight:600;font-size:13.5px;white-space:nowrap;}
+  @media(max-width:760px){.navlinks{display:none;}}
+
+  /* TICKER */
+  .ticker-strip{border-bottom:1px solid var(--line-soft);background:var(--bg-panel);overflow:hidden;position:relative;z-index:1;}
+  .ticker-track{display:flex;width:max-content;animation:tick 26s linear infinite;}
+  .ticker-track span{display:flex;align-items:center;gap:10px;padding:10px 26px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.06em;color:var(--text-muted);white-space:nowrap;text-transform:uppercase;}
+  .ticker-track span::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--cyan);}
+  @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* HERO */
+  .hero{position:relative;z-index:1;padding:88px 0 60px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:var(--cyan);background:rgba(55,230,255,0.08);border:1px solid rgba(55,230,255,0.25);padding:6px 14px;border-radius:999px;margin-bottom:26px;text-transform:uppercase;}
+  .hero h1{font-size:clamp(36px,5vw,58px);font-weight:700;line-height:1.08;margin-bottom:20px;}
+  .hero h1 span{color:var(--cyan);}
+  .hero p.sub{color:var(--text-muted);font-size:17px;max-width:480px;margin-bottom:34px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px;}
+  .btn-primary{background:var(--cyan);color:#04141a;padding:15px 28px;border-radius:10px;font-weight:600;font-size:15px;box-shadow:0 0 30px rgba(55,230,255,0.22);transition:transform .15s ease;display:inline-flex;align-items:center;gap:8px;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line);padding:15px 28px;border-radius:10px;font-weight:500;font-size:15px;color:var(--text-primary);transition:border-color .15s ease;}
+  .btn-ghost:hover{border-color:var(--cyan);}
+  .trustline{color:var(--text-muted);font-size:13px;font-family:'JetBrains Mono',monospace;display:flex;gap:18px;flex-wrap:wrap;}
+  .trustline b{color:var(--text-primary);}
+
+  /* PHONE MOCK */
+  .phone-stage{position:relative;display:flex;justify-content:center;}
+  .phone{width:250px;height:500px;border-radius:36px;background:linear-gradient(160deg,#0d1526,#0a101f);border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,0.55),0 0 0 6px #05070d;position:relative;overflow:hidden;}
+  .phone::before{content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);width:70px;height:8px;border-radius:6px;background:#020408;z-index:3;}
+  .phone-screen{position:absolute;inset:8px;border-radius:30px;background:radial-gradient(ellipse 120% 60% at 50% 0%, rgba(55,230,255,0.14), transparent 60%),linear-gradient(180deg,#0c1424,#080e1c);display:flex;flex-direction:column;align-items:center;padding:56px 22px 24px;}
+  .phone-screen img.applogo{width:76px;height:76px;border-radius:20px;margin-bottom:14px;box-shadow:0 10px 28px rgba(55,230,255,0.25);}
+  .phone-screen .appname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;text-align:center;margin-bottom:6px;}
+  .phone-screen .appmeta{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-muted);margin-bottom:22px;}
+  .mini-wheel{width:120px;height:120px;position:relative;margin-bottom:18px;}
+  .mini-wheel svg{animation:spin 9s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .mini-progress{width:100%;height:8px;border-radius:6px;background:var(--line-soft);overflow:hidden;margin-top:auto;}
+  .mini-progress i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--cyan),var(--amber));border-radius:6px;}
+  .mini-pts{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);margin-top:8px;}
+  .float-chip{position:absolute;background:var(--bg-panel-hi);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;box-shadow:0 12px 26px rgba(0,0,0,0.4);animation:float 5s ease-in-out infinite;}
+  .float-chip b{color:var(--good);}
+  .chip1{top:38px;left:-18px;animation-delay:0s;}
+  .chip2{bottom:110px;right:-24px;animation-delay:1.4s;}
+  .chip3{bottom:26px;left:-30px;animation-delay:2.6s;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  @media(max-width:900px){.phone-stage{margin-top:20px;}}
+  @media(max-width:500px){.phone{width:210px;height:420px;}}
+
+  /* SECTIONS */
+  section{position:relative;z-index:1;padding:96px 0;}
+  .sec-head{max-width:640px;margin-bottom:52px;}
+  .sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;}
+  .sec-head h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px;}
+  .sec-head p{color:var(--text-muted);font-size:16px;}
+  .sec-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+
+  /* WAYS TO EARN */
+  .wheel-deco{width:120px;height:120px;flex:0 0 120px;opacity:0.9;}
+  .wheel-deco svg{animation:spin 14s linear infinite;}
+  .earn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .earn-card{background:linear-gradient(160deg,var(--bg-panel-hi),var(--bg-panel));border:1px solid var(--line);border-radius:18px;padding:28px;position:relative;transition:transform .2s ease, border-color .2s ease;}
+  .earn-card:hover{transform:translateY(-5px);border-color:rgba(55,230,255,0.4);}
+  .earn-card .tag{position:absolute;top:22px;right:22px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.05em;color:var(--text-muted);border:1px solid var(--line);padding:4px 9px;border-radius:999px;text-transform:uppercase;}
+  .earn-card .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .earn-card h3{font-size:18px;margin-bottom:10px;}
+  .earn-card p{color:var(--text-muted);font-size:14px;}
+  .ico-cyan{background:rgba(55,230,255,0.12);color:var(--cyan);}
+  .ico-amber{background:rgba(255,183,77,0.12);color:var(--amber);}
+  .ico-pink{background:rgba(255,111,165,0.12);color:var(--pink);}
+  @media(max-width:900px){.earn-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.earn-grid{grid-template-columns:1fr;}}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .step{background:var(--bg-panel);border:1px solid var(--line);border-radius:16px;padding:32px 26px;position:relative;overflow:hidden;}
+  .step::before{content:attr(data-n);position:absolute;top:-14px;right:10px;font-family:'JetBrains Mono',monospace;font-size:84px;font-weight:700;color:rgba(255,255,255,0.03);}
+  .step h3{font-size:19px;margin-bottom:10px;position:relative;}
+  .step p{color:var(--text-muted);font-size:14.5px;position:relative;}
+  .step .stepnum{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:13px;margin-bottom:14px;display:block;}
+  @media(max-width:820px){.steps{grid-template-columns:1fr;}}
+
+  /* FEATURES */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .feat{background:var(--bg-panel-alt);border:1px solid var(--line);border-radius:14px;padding:26px;}
+  .feat .ico{width:38px;height:38px;border-radius:9px;background:rgba(55,230,255,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--cyan);font-size:18px;}
+  .feat h3{font-size:16px;margin-bottom:8px;font-weight:600;font-family:'Inter',sans-serif;}
+  .feat p{color:var(--text-muted);font-size:14px;}
+  @media(max-width:820px){.feat-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.feat-grid{grid-template-columns:1fr;}}
+
+  /* SCREENSHOTS */
+  .shot-scroll{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 28px;scroll-snap-type:x mandatory;}
+  .shot-scroll::-webkit-scrollbar{height:6px;}
+  .shot-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px;}
+  .shot{flex:0 0 220px;scroll-snap-align:start;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--bg-panel);}
+  .shot img{width:100%;height:auto;display:block;}
+
+  /* REVIEWS */
+  .rating-summary{display:flex;align-items:center;gap:28px;margin-bottom:44px;flex-wrap:wrap;}
+  .rating-num{font-family:'JetBrains Mono',monospace;font-size:56px;font-weight:700;color:var(--amber);}
+  .stars{color:var(--amber);font-size:18px;letter-spacing:2px;}
+  .rating-meta{color:var(--text-muted);font-size:14px;}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .review-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;}
+  .review-top{display:flex;align-items:center;gap:12px;}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--amber));display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#04141a;font-size:14px;}
+  .review-name{font-weight:600;font-size:14.5px;}
+  .review-date{color:var(--text-muted);font-size:12px;}
+  .review-stars{font-size:13px;letter-spacing:1px;}
+  .review-stars.pos{color:var(--good);}
+  .review-stars.neg{color:var(--warn);}
+  .review-card p{color:var(--text-muted);font-size:14px;}
+  .dev-reply{border-left:2px solid var(--cyan);padding-left:12px;margin-top:4px;}
+  .dev-reply span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:0.05em;}
+  .dev-reply p{margin-top:6px;font-size:13px;}
+  @media(max-width:900px){.review-grid{grid-template-columns:1fr;}}
+
+  /* TRANSPARENCY */
+  .transparency{background:var(--bg-panel);border:1px solid var(--line);border-radius:18px;padding:36px;display:flex;gap:22px;align-items:flex-start;}
+  .transparency .mark{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:rgba(255,183,77,0.12);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+  .transparency h3{font-size:18px;margin-bottom:10px;}
+  .transparency p{color:var(--text-muted);font-size:14.5px;}
+  .transparency a{color:var(--cyan);border-bottom:1px solid rgba(55,230,255,0.3);}
+
+  /* FINAL CTA */
+  .final-cta{text-align:center;padding:100px 0 60px;}
+  .final-cta h2{font-size:clamp(30px,5vw,44px);margin-bottom:18px;}
+  .final-cta p{color:var(--text-muted);margin-bottom:34px;}
+  .badge-row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:18px;color:var(--text-muted);font-size:13px;font-family:'JetBrains Mono',monospace;}
+  .badge-row b{color:var(--text-primary);}
+
+  footer{border-top:1px solid var(--line-soft);padding:40px 0;color:var(--text-muted);font-size:13px;}
+  .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center;}
+  .foot-brand{display:flex;align-items:center;gap:10px;}
+  .foot-brand img{width:22px;height:22px;border-radius:6px;}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;}
+  .foot-links a:hover{color:var(--text-primary);}
+
+  hr.div{border:none;border-top:1px solid var(--line-soft);margin:0;}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow-a"></div>
+<div class="glow-b"></div>
+
+<header>
+  <nav>
+    <div class="brand">
+      <img src="https://play-lh.googleusercontent.com/rdchA-KavyZJwfAaXaDirYo0pTUPsLQk64DZccNQWrqn0kYhNI7ebNSu95itAVgqOuTX2mVht5IPXulO5xvrwQ=s96" alt="Internet Data App logo">
+      Internet Data App
+    </div>
+    <div class="navlinks">
+      <a href="#earn">Ways to earn</a>
+      <a href="#how">How it works</a>
+      <a href="#screens">Screens</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#honesty">Good to know</a>
+    </div>
+    <a class="navcta" href="https://play.google.com/store/apps/details?id=com.cristalllc.freedata&hl=en" target="_blank" rel="noopener">Get the app</a>
+  </nav>
+</header>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>Spin Wheel</span><span>Daily Check-In</span><span>Watch &amp; Earn</span><span>Math Quiz</span><span>Scratch Card</span><span>Lucky Draw</span>
+    <span>Spin Wheel</span><span>Daily Check-In</span><span>Watch &amp; Earn</span><span>Math Quiz</span><span>Scratch Card</span><span>Lucky Draw</span>
+  </div>
+</div>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">● Live on Google Play — 500K+ installs</div>
+        <h1>Spin, check in, watch a video — <span>watch your points grow.</span></h1>
+        <p class="sub">A gamified rewards app packed with quick daily mini-games. Play for a minute, collect points, redeem a prize — no complicated menus, no waiting rooms.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.cristalllc.freedata&hl=en" target="_blank" rel="noopener">Install free on Google Play →</a>
+          <a class="btn-ghost" href="#earn">See ways to earn</a>
+        </div>
+        <div class="trustline">
+          <span><b>4.1</b> ★ good</span>
+          <span><b>2.35K</b> reviews</span>
+          <span><b>500K+</b> downloads</span>
+          <span>Rated <b>4+</b></span>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="float-chip chip1">+15 <b>pts</b> · check-in</div>
+        <div class="float-chip chip2">+40 <b>pts</b> · quiz</div>
+        <div class="float-chip chip3">🎉 scratch win</div>
+        <div class="phone">
+          <div class="phone-screen">
+            <img class="applogo" src="https://play-lh.googleusercontent.com/rdchA-KavyZJwfAaXaDirYo0pTUPsLQk64DZccNQWrqn0kYhNI7ebNSu95itAVgqOuTX2mVht5IPXulO5xvrwQ=s160" alt="App icon">
+            <div class="appname">Internet Data App</div>
+            <div class="appmeta">TODAY'S TASKS · 4/6 DONE</div>
+            <div class="mini-wheel">
+              <svg viewBox="0 0 120 120" width="120" height="120">
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#243154" stroke-width="2"/>
+                <path d="M60 60 L60 4 A56 56 0 0 1 108.4 32 Z" fill="#37e6ff" opacity="0.85"/>
+                <path d="M60 60 L108.4 32 A56 56 0 0 1 108.4 88 Z" fill="#ffb74d" opacity="0.85"/>
+                <path d="M60 60 L108.4 88 A56 56 0 0 1 60 116 Z" fill="#ff6fa5" opacity="0.85"/>
+                <path d="M60 60 L60 116 A56 56 0 0 1 11.6 88 Z" fill="#5be8a4" opacity="0.8"/>
+                <path d="M60 60 L11.6 88 A56 56 0 0 1 11.6 32 Z" fill="#37e6ff" opacity="0.55"/>
+                <path d="M60 60 L11.6 32 A56 56 0 0 1 60 4 Z" fill="#ffb74d" opacity="0.55"/>
+                <circle cx="60" cy="60" r="9" fill="#080c18" stroke="#37e6ff" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="mini-progress"><i></i></div>
+            <div class="mini-pts">640 / 1,000 pts to redeem popup</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="earn" class="wrap">
+    <div class="sec-head-row" style="margin-bottom:52px;">
+      <div class="sec-head" style="margin-bottom:0;">
+        <div class="sec-eyebrow">Ways to earn</div>
+        <h2>Six easy ways to rack up points</h2>
+        <p>Every task in the app takes under a minute. Mix and match daily to fill your points bar faster.</p>
+      </div>
+      <div class="wheel-deco">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#243154" stroke-width="2"/>
+          <path d="M60 60 L60 4 A56 56 0 0 1 108.4 32 Z" fill="#37e6ff" opacity="0.75"/>
+          <path d="M60 60 L108.4 32 A56 56 0 0 1 108.4 88 Z" fill="#ffb74d" opacity="0.75"/>
+          <path d="M60 60 L108.4 88 A56 56 0 0 1 60 116 Z" fill="#ff6fa5" opacity="0.75"/>
+          <path d="M60 60 L60 116 A56 56 0 0 1 11.6 88 Z" fill="#5be8a4" opacity="0.65"/>
+          <path d="M60 60 L11.6 88 A56 56 0 0 1 11.6 32 Z" fill="#37e6ff" opacity="0.45"/>
+          <path d="M60 60 L11.6 32 A56 56 0 0 1 60 4 Z" fill="#ffb74d" opacity="0.45"/>
+          <circle cx="60" cy="60" r="9" fill="#080c18" stroke="#37e6ff" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="earn-grid">
+      <div class="earn-card">
+        <span class="tag">Once daily</span>
+        <div class="ico ico-cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 12 L12 4"/><path d="M12 12 L18 8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+        </div>
+        <h3>Spin the Wheel</h3>
+        <p>One free spin every 24 hours for an instant, random points bonus. Quick, satisfying, and the fastest way to top up your balance.</p>
+      </div>
+
+      <div class="earn-card">
+        <span class="tag">Daily streak</span>
+        <div class="ico ico-amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9 L21 9"/><path d="M8 3 L8 7"/><path d="M16 3 L16 7"/><path d="M8 14 L10 16 L15 11"/></svg>
+        </div>
+        <h3>Daily Check-In</h3>
+        <p>Open the app once a day to keep your streak alive. Each consecutive day adds a small guaranteed bonus on top of everything else.</p>
+      </div>
+
+      <div class="earn-card">
+        <span class="tag">~60 sec</span>
+        <div class="ico ico-pink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M10 8.5 L16 12 L10 15.5 Z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Watch &amp; Earn</h3>
+        <p>Watch a short rewarded video and get credited automatically the moment it ends. No skipping, no waiting around after.</p>
+      </div>
+
+      <div class="earn-card">
+        <span class="tag">Skill-based</span>
+        <div class="ico ico-cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8 L16 8"/><path d="M8 12 L10 12"/><path d="M13 12 L15 12"/><path d="M8 16 L10 16"/><path d="M13 16 L15 16"/></svg>
+        </div>
+        <h3>Math Quiz</h3>
+        <p>Answer a few quick mental-math questions correctly for bonus points — a nice side effect is that regular players say it keeps their arithmetic sharp.</p>
+      </div>
+
+      <div class="earn-card">
+        <span class="tag">Once daily</span>
+        <div class="ico ico-amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 6 L20 18" stroke-dasharray="1.5 2.5"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Scratch Card</h3>
+        <p>Reveal one hidden scratch card per day. It's a small surprise moment that either pays out a bonus or resets for tomorrow.</p>
+      </div>
+
+      <div class="earn-card">
+        <span class="tag">Rotating</span>
+        <div class="ico ico-pink">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 L13.5 8.5 L19 10 L13.5 11.5 L12 17 L10.5 11.5 L5 10 L10.5 8.5 Z"/><circle cx="19" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>And Many More</h3>
+        <p>New mini-games and limited-time challenges roll out regularly — lucky draws, streak multipliers, and seasonal bonus events.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="div wrap">
+
+  <section id="how" class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Redemption</div>
+      <h2>From points to a redeemed reward</h2>
+      <p>Once you've earned enough playing the games above, redeeming is a simple three-step flow.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-n="01">
+        <span class="stepnum">STEP 01</span>
+        <h3>Play the daily tasks</h3>
+        <p>Mix spins, check-ins, videos, quizzes, and scratch cards to build your points balance across the day.</p>
+      </div>
+      <div class="step" data-n="02">
+        <span class="stepnum">STEP 02</span>
+        <h3>Reach 1,000 points</h3>
+        <p>A progress bar tracks how close you are. The moment your balance crosses 1,000, a redeem popup appears right on your device.</p>
+      </div>
+      <div class="step" data-n="03">
+        <span class="stepnum">STEP 03</span>
+        <h3>Redeem from the popup</h3>
+        <p>Confirm your number in the popup and submit the request — the app will notify you once it's processed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">App quality</div>
+      <h2>Small details that add up</h2>
+      <p>Beyond the games, here's what's under the hood.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ico">↻</div><h3>Daily reset</h3><p>Every task and points pool refreshes on a 24-hour clock.</p></div>
+      <div class="feat"><div class="ico">◈</div><h3>Simple redemption flow</h3><p>Track your balance and request a redemption in a couple of taps.</p></div>
+      <div class="feat"><div class="ico">▤</div><h3>Clean, minimal UI</h3><p>Recently redesigned for a clearer layout and fewer accidental taps.</p></div>
+      <div class="feat"><div class="ico">🔒</div><h3>No data shared with third parties</h3><p>Per its Play Store data safety disclosure, the app collects no user data.</p></div>
+      <div class="feat"><div class="ico">✆</div><h3>Works on any carrier</h3><p>No SIM or carrier lock-in — sign in and start completing tasks right away.</p></div>
+      <div class="feat"><div class="ico">☰</div><h3>Lightweight install</h3><p>Small footprint, minimal permissions, quick to set up.</p></div>
+    </div>
+  </section>
+
+  <section id="screens" class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Inside the app</div>
+      <h2>A look at the interface</h2>
+      <p>Actual in-app screens, straight from the Play Store listing.</p>
+    </div>
+    <div class="shot-scroll">
+      <div class="shot"><img src="https://play-lh.googleusercontent.com/ahvBW9WdkYQ6CGapo96jq7TINOLedwN4k8iZsQuh0vlZBmO6J4QjQN6ZLg861-ePLEhDiwXzh81w7kUBWS-eQg=w526-h296" alt="App screenshot 1"></div>
+      <div class="shot"><img src="https://play-lh.googleusercontent.com/LzxJqd0DNW6Yc7DXJLqOFfhWpz8zFNSgdE7lZc5aOy7ul8ngW3bjP7qR7MKsOG5pPT6hWXDtDCeOH32ltmed2tU=w526-h296" alt="App screenshot 2"></div>
+      <div class="shot"><img src="https://play-lh.googleusercontent.com/oGiI3rOsI4gx6PNOUTHhmGFV8DUSTQbYS8uv10OsDP9V-6y8QgYssnVW2XyIGDr6_0-WUV5iltL7hbMurLNXlA=w526-h296" alt="App screenshot 3"></div>
+      <div class="shot"><img src="https://play-lh.googleusercontent.com/jOP3z27ZW69SBPV3jowA-y65BJagAfhcU77fwvWajRU39SdC771hPWUadFdLBVEMm5suLMYknOBtFy-3ZQCs0g=w526-h296" alt="App screenshot 4"></div>
+      <div class="shot"><img src="https://play-lh.googleusercontent.com/0oAfrWXuRrcob0zykq-LsZ-2A93zDd8lXGW-qj1aUzoxzLUpJjKDjgQzpqFw_UmFxf5MtVHFBh9rtpiajlkY=w526-h296" alt="App screenshot 5"></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">From Google Play</div>
+      <h2>What users are saying</h2>
+      <p>Shown as-is — the good and the frustrating.</p>
+    </div>
+
+    <div class="rating-summary">
+      <div class="rating-num">4.1</div>
+      <div>
+        <div class="stars">★★★★☆</div>
+        <div class="rating-meta">Based on 2.35K ratings on Google Play</div>
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">TS</div>
+          <div>
+            <div class="review-name">Smith </div>
+            <div class="review-date">June 2026</div>
+          </div>
+        </div>
+        <div class="review-stars pos">★★★★★</div>
+        <p>Used the app for about a month and was skeptical at first, but after three successful payouts, it's clear the rewards are genuinely being sent out.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">FN</div>
+          <div>
+            <div class="review-name">Florence Ngengi</div>
+            <div class="review-date">June 2026</div>
+          </div>
+        </div>
+        <div class="review-stars neg">★★★☆☆</div>
+        <p>Middle-of-the-road experience — enjoyable enough day to day, and says it even helped sharpen basic math skills, but redemptions have taken far longer than expected after hitting the points goal.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="avatar">FV</div>
+          <div>
+            <div class="review-name">Football Vlogs</div>
+            <div class="review-date">June 2026</div>
+          </div>
+        </div>
+        <div class="review-stars neg">★☆☆☆☆</div>
+        <p>Completed every task expecting a reward confirmation, but nothing arrived after several days — a disappointing outcome after the time invested.</p>
+        <div class="dev-reply">
+          <span>Developer response</span>
+          <p>IT Khazana apologized for the experience and asked the reviewer to email support directly so the team could look into the specific account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="honesty" class="wrap">
+    <div class="transparency">
+      <div class="mark">i</div>
+      <div>
+        <h3>Good to know before you install</h3>
+        <p>This app is an entertainment and rewards experience — its own Play Store listing states it is for entertainment purposes and also guarantee real mobile data delivery. Redemption outcomes vary by user, as reflected in the reviews above. Read the full listing and <a href="https://itkhazanaisd.blogspot.com/2023/03/privacy-policy.html" target="_blank" rel="noopener">privacy policy</a> before deciding if it's right for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta wrap">
+    <h2>Ready to spin today's wheel?</h2>
+    <p>Free to install, contains ads, rated for 4+.</p>
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.cristalllc.freedata&hl=en" target="_blank" rel="noopener">Get it on Google Play →</a>
+    <div class="badge-row">
+      <span><b>500K+</b> downloads</span>
+      <span><b>4.1★</b> rating</span>
+      <span><b>Free</b> to install</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand">
+      <img src="https://play-lh.googleusercontent.com/rdchA-KavyZJwfAaXaDirYo0pTUPsLQk64DZccNQWrqn0kYhNI7ebNSu95itAVgqOuTX2mVht5IPXulO5xvrwQ=s48" alt="logo">
+      © 2026 IT Khazana · Internet Data App, Pakistan
+    </div>
+    <div class="foot-links">
+      <a href="https://itkhazanaisd.blogspot.com" target="_blank" rel="noopener">Website</a>
+      <a href="https://itkhazanaisd.blogspot.com/2023/03/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="mailto:cristialllc@gmail.com">Support</a>
+      <a href="https://play.google.com/store/apps/details?id=com.cristalllc.freedata&hl=en" target="_blank" rel="noopener">Google Play</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
